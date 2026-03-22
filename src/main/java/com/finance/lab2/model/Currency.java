@@ -1,20 +1,25 @@
 package com.finance.lab2.model;
 
+import jakarta.persistence.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+
+@Entity
+@Table(name = "currencies")
+@Data // Генерує геттери, сеттери, toString, equals та hashCode
+@NoArgsConstructor // Порожній конструктор для Hibernate
+@AllArgsConstructor // Конструктор з усіма полями
 public class Currency {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String code;
-    private String name;
-    private Double exchangeRate;
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    @Column(unique = true, nullable = false)
+    private String code; // Наприклад: USD, UAH
 
-    public String getCode() { return code; }
-    public void setCode(String code) { this.code = code; }
+    private String name; // Наприклад: Долар США, Гривня
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
-
-    public Double getExchangeRate() { return exchangeRate; }
-    public void setExchangeRate(Double exchangeRate) { this.exchangeRate = exchangeRate; }
+    private Double exchangeRate; // Курс відносно базової валюти
 }

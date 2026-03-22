@@ -1,20 +1,18 @@
 package com.finance.lab2.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import java.time.LocalDateTime;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class ReportResponseDTO {
-    private Long id;
     private Long accountId;
-    private String reportType;
-    private String generatedAt;
-
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
-    public Long getAccountId() { return accountId; }
-    public void setAccountId(Long accountId) { this.accountId = accountId; }
-
-    public String getReportType() { return reportType; }
-    public void setReportType(String reportType) { this.reportType = reportType; }
-
-    public String getGeneratedAt() { return generatedAt; }
-    public void setGeneratedAt(String generatedAt) { this.generatedAt = generatedAt; }
+    private String accountNumber;
+    private Double totalInflow;      // Всього зайшло
+    private Double totalOutflow;     // Всього пішло
+    private Double currentBalance;   // Поточний залишок
+    private LocalDateTime generatedAt; // Коли створено звіт
 }

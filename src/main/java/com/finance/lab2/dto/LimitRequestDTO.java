@@ -1,17 +1,14 @@
 package com.finance.lab2.dto;
 
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import lombok.Data;
 
+@Data
 public class LimitRequestDTO {
-    @NotNull(message = "ID рахунку обов'язкове")
+    @NotNull(message = "ID рахунку не може бути порожнім")
     private Long accountId;
-
-    @Min(value = 1, message = "Денний ліміт має бути більшим за нуль")
+    @Positive(message = "Ліміт має бути більшим за нуль!")
     private Double dailyLimitAmount;
-
-    public Long getAccountId() { return accountId; }
-    public void setAccountId(Long accountId) { this.accountId = accountId; }
-    public Double getDailyLimitAmount() { return dailyLimitAmount; }
-    public void setDailyLimitAmount(Double dailyLimitAmount) { this.dailyLimitAmount = dailyLimitAmount; }
+    private boolean active;
 }

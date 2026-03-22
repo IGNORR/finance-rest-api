@@ -6,7 +6,6 @@ import com.finance.lab2.model.Limit;
 import com.finance.lab2.service.LimitService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,6 +14,7 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/api/limits")
 public class LimitController {
+
     private final LimitService limitService;
 
     public LimitController(LimitService limitService) {
@@ -23,27 +23,49 @@ public class LimitController {
 
     @GetMapping
     public List<LimitResponseDTO> getAll() {
-        return limitService.getAllLimits().stream().map(this::mapToDTO).collect(Collectors.toList());
+        return limitService.getAllLimits().stream()
+                .map(this::mapToResponseDTO)
+                .collect(Collectors.toList());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<LimitResponseDTO> getById(@PathVariable Long id) {
-        return limitService.getLimitById(id).map(l -> ResponseEntity.ok(mapToDTO(l))).orElse(ResponseEntity.notFound().build());
+    public LimitResponseDTO getById(@PathVariable Long id) {
+        return mapToResponseDTO(limitService.getById(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public LimitResponseDTO create(@Valid @RequestBody LimitRequestDTO dto) {
-        Limit limit = new Limit();
-        limit.setAccountId(dto.getAccountId());
-        limit.setDailyLimitAmount(dto.getDailyLimitAmount());
-        return mapToDTO(limitService.createLimit(limit));
+    public LimitResponseDTO create(@Valid @RequestBody LimitRequestDTO requestDTO) {
+        Limit saved = limitService.createLimit(
+                requestDTO.getAccountId(),
+                requestDTO.getDailyLimitAmount(),
+                requestDTO.isActive()
+        );
+        return mapToResponseDTO(saved);
     }
 
-    private LimitResponseDTO mapToDTO(Limit limit) {
+    @PutMapping("/{id}")
+    public LimitResponseDTO update(@PathVariable Long id, @Valid @RequestBody LimitRequestDTO requestDTO) {
+        Limit updated = limitService.updateLimit(
+                id,
+                requestDTO.getDailyLimitAmount(),
+                requestDTO.isActive()
+        );
+        return mapToResponseDTO(updated);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        limitService.deleteLimit(id);
+    }
+
+    private LimitResponseDTO mapToResponseDTO(Limit limit) {
         LimitResponseDTO dto = new LimitResponseDTO();
         dto.setId(limit.getId());
-        dto.setAccountId(limit.getAccountId());
+        if (limit.getAccount() != null) {
+            dto.setAccountId(limit.getAccount().getId());
+        }
         dto.setDailyLimitAmount(limit.getDailyLimitAmount());
         dto.setActive(limit.isActive());
         return dto;

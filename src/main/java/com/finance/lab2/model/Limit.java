@@ -1,20 +1,28 @@
 package com.finance.lab2.model;
 
+import jakarta.persistence.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+
+@Entity
+@Table(name = "limits")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Limit {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Long accountId;
+
+    // Зв'язок із рахунком
+    @ManyToOne
+    @JoinColumn(name = "account_id", nullable = false)
+    private Account account;
+
+    @Column(nullable = false)
     private Double dailyLimitAmount;
-    private boolean active;
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
-    public Long getAccountId() { return accountId; }
-    public void setAccountId(Long accountId) { this.accountId = accountId; }
-
-    public Double getDailyLimitAmount() { return dailyLimitAmount; }
-    public void setDailyLimitAmount(Double dailyLimitAmount) { this.dailyLimitAmount = dailyLimitAmount; }
-
-    public boolean isActive() { return active; }
-    public void setActive(boolean active) { this.active = active; }
+    private boolean active = true;
 }

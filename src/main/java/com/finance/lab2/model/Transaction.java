@@ -1,17 +1,36 @@
 package com.finance.lab2.model;
 
+import jakarta.persistence.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "transactions")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Transaction {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private Long fromAccountId;
-    private Long toAccountId;
+
+    // Звідки гроші
+    @ManyToOne
+    @JoinColumn(name = "from_account_id", nullable = false)
+    private Account fromAccount;
+
+    // Куди гроші
+    @ManyToOne
+    @JoinColumn(name = "to_account_id", nullable = false)
+    private Account toAccount;
+
+    @Column(nullable = false)
     private Double amount;
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public Long getFromAccountId() { return fromAccountId; }
-    public void setFromAccountId(Long fromAccountId) { this.fromAccountId = fromAccountId; }
-    public Long getToAccountId() { return toAccountId; }
-    public void setToAccountId(Long toAccountId) { this.toAccountId = toAccountId; }
-    public Double getAmount() { return amount; }
-    public void setAmount(Double amount) { this.amount = amount; }
+    private Double receivedAmount;
+    // Додамо дату транзакції, це стандарт для фінансів
+    private LocalDateTime timestamp = LocalDateTime.now();
 }

@@ -6,7 +6,6 @@ import com.finance.lab2.model.Account;
 import com.finance.lab2.service.AccountService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -30,23 +29,32 @@ public class AccountController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<AccountResponseDTO> getById(@PathVariable Long id) {
-        return accountService.getAccountById(id)
-                .map(account -> ResponseEntity.ok(mapToResponseDTO(account)))
-                .orElse(ResponseEntity.notFound().build());
+    public AccountResponseDTO getById(@PathVariable Long id) {
+        return mapToResponseDTO(accountService.getById(id));
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public AccountResponseDTO create(@Valid @RequestBody AccountRequestDTO requestDTO) {
-        Account account = new Account();
-        account.setAccountNumber(requestDTO.getAccountNumber());
-        account.setBalance(requestDTO.getBalance());
-        account.setCurrency(requestDTO.getCurrency());
-
-        Account savedAccount = accountService.createAccount(account);
-
+        Account savedAccount = accountService.createAccount(
+                requestDTO.getAccountNumber(),
+                requestDTO.getBalance(),
+                requestDTO.getCurrency(),
+                requestDTO.getUserId()
+        );
         return mapToResponseDTO(savedAccount);
+    }
+
+    @PutMapping("/{id}")
+    public AccountResponseDTO update(@PathVariable Long id, @Valid @RequestBody AccountRequestDTO requestDTO) {
+        Account updated = accountService.updateAccount(id, requestDTO.getAccountNumber(), requestDTO.getBalance());
+        return mapToResponseDTO(updated);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        accountService.deleteAccount(id);
     }
 
     private AccountResponseDTO mapToResponseDTO(Account account) {
@@ -54,7 +62,8 @@ public class AccountController {
         dto.setId(account.getId());
         dto.setAccountNumber(account.getAccountNumber());
         dto.setBalance(account.getBalance());
-        dto.setCurrency(account.getCurrency());
+        if (account.getCurrency() != null) dto.setCurrency(account.getCurrency().getCode());
+        if (account.getUser() != null) dto.setUserId(account.getUser().getId());
         return dto;
     }
 }

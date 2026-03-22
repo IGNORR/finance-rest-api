@@ -6,7 +6,6 @@ import com.finance.lab2.model.User;
 import com.finance.lab2.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -30,10 +29,9 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserResponseDTO> getById(@PathVariable Long id) {
-        return userService.getUserById(id)
-                .map(user -> ResponseEntity.ok(mapToResponseDTO(user)))
-                .orElse(ResponseEntity.notFound().build());
+    public UserResponseDTO getById(@PathVariable Long id) {
+        User user = userService.getUserById(id);
+        return mapToResponseDTO(user);
     }
 
     @PostMapping
@@ -45,6 +43,24 @@ public class UserController {
 
         User savedUser = userService.createUser(user);
         return mapToResponseDTO(savedUser);
+    }
+
+    // ДОДАНО: Оновлення (PUT)
+    @PutMapping("/{id}")
+    public UserResponseDTO update(@PathVariable Long id, @Valid @RequestBody UserRequestDTO requestDTO) {
+        User userDetails = new User();
+        userDetails.setName(requestDTO.getName());
+        userDetails.setEmail(requestDTO.getEmail());
+
+        User updatedUser = userService.updateUser(id, userDetails);
+        return mapToResponseDTO(updatedUser);
+    }
+
+    // ДОДАНО: Видалення (DELETE)
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        userService.deleteUser(id);
     }
 
     private UserResponseDTO mapToResponseDTO(User user) {

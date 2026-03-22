@@ -1,21 +1,25 @@
 package com.finance.lab2.dto;
 
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
+import lombok.Data;
 
+@Data
 public class AccountRequestDTO {
+
     @NotBlank(message = "Номер рахунку не може бути порожнім")
     private String accountNumber;
 
-    @Min(value = 0, message = "Баланс не може бути від'ємним")
+    @NotNull(message = "Баланс має бути вказаний")
+    @PositiveOrZero(message = "Баланс не може бути від'ємним")
     private Double balance;
 
+    @NotBlank(message = "Код валюти обов'язковий")
+    @Size(min = 3, max = 3, message = "Код валюти має бути з 3-х літер (напр. USD)")
     private String currency;
 
-    public String getAccountNumber() { return accountNumber; }
-    public void setAccountNumber(String accountNumber) { this.accountNumber = accountNumber; }
-    public Double getBalance() { return balance; }
-    public void setBalance(Double balance) { this.balance = balance; }
-    public String getCurrency() { return currency; }
-    public void setCurrency(String currency) { this.currency = currency; }
+    @NotNull(message = "ID користувача обов'язкове")
+    private Long userId;
 }
