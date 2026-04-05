@@ -8,8 +8,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class CurrencyResponseDTO {
-    private Long id;            // ID з бази даних
-    private String code;        // Код (наприклад, USD)
-    private String name;        // Назва (наприклад, US Dollar)
-    private Double exchangeRate; // Курс валюти
+    private Long id;
+    private String code;
+    private String name;
+    private Double exchangeRate;
 }

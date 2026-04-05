@@ -1,12 +1,16 @@
 package com.finance.lab2.dto;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class AccountResponseDTO {
     private Long id;
     private String accountNumber;
     private Double balance;
-    private String currency; // Тут ми повернемо код валюти, наприклад "UAH"
-    private Long userId;     // ID власника
+    private String currency;
+    private Long userId;
 }

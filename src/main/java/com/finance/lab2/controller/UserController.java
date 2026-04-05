@@ -45,7 +45,6 @@ public class UserController {
         return mapToResponseDTO(savedUser);
     }
 
-    // ДОДАНО: Оновлення (PUT)
     @PutMapping("/{id}")
     public UserResponseDTO update(@PathVariable Long id, @Valid @RequestBody UserRequestDTO requestDTO) {
         User userDetails = new User();
@@ -56,7 +55,6 @@ public class UserController {
         return mapToResponseDTO(updatedUser);
     }
 
-    // ДОДАНО: Видалення (DELETE)
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {

@@ -34,10 +34,9 @@ public class AccountService {
                 .orElseThrow(() -> new RuntimeException("Рахунок з ID " + id + " не знайдено"));
     }
 
-    // СТВОРЕННЯ: Тепер сервіс сам шукає залежності
     public Account createAccount(String accountNumber, Double balance, String currencyCode, Long userId) {
         if (accountRepository.existsByAccountNumber(accountNumber)) {
-            throw new RuntimeException("Рахунок з номером " + accountNumber + " вже існує");
+            throw new IllegalArgumentException("Рахунок з номером " + accountNumber + " вже існує");
         }
 
         User owner = userRepository.findById(userId)
@@ -55,22 +54,19 @@ public class AccountService {
         return accountRepository.save(account);
     }
 
-    // ОНОВЛЕННЯ (PUT)
     public Account updateAccount(Long id, String accountNumber, Double balance) {
         Account existing = getById(id);
 
-        // Якщо номер змінюється, перевіряємо унікальність
         if (!existing.getAccountNumber().equals(accountNumber) && accountRepository.existsByAccountNumber(accountNumber)) {
-            throw new RuntimeException("Номер рахунку " + accountNumber + " вже зайнятий");
+            throw new IllegalArgumentException("Номер рахунку " + accountNumber + " вже зайнятий");
         }
 
         existing.setAccountNumber(accountNumber);
-        existing.setBalance(balance); // У реальному банку баланс так не міняють, але для лаби ок
+        existing.setBalance(balance);
 
         return accountRepository.save(existing);
     }
 
-    // ВИДАЛЕННЯ (DELETE)
     public void deleteAccount(Long id) {
         if (!accountRepository.existsById(id)) {
             throw new RuntimeException("Неможливо видалити: Рахунок з ID " + id + " не знайдено");

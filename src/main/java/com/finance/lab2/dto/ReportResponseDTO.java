@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -11,8 +12,10 @@ import java.time.LocalDateTime;
 public class ReportResponseDTO {
     private Long accountId;
     private String accountNumber;
-    private Double totalInflow;      // Всього зайшло
-    private Double totalOutflow;     // Всього пішло
-    private Double currentBalance;   // Поточний залишок
-    private LocalDateTime generatedAt; // Коли створено звіт
+    private String currency;
+    private Double totalInflow;
+    private Double totalOutflow;
+    private Double currentBalance;
+    private LocalDateTime generatedAt;
+    private List<ReportTransactionDTO> transactions;
 }

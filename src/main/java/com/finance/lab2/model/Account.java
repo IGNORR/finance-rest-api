@@ -21,12 +21,10 @@ public class Account {
 
     private Double balance;
 
-    // Багато рахунків належать одному користувачу
     @ManyToOne
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    // Багато рахунків можуть використовувати одну валюту
     @ManyToOne
     @JoinColumn(name = "currency_id", nullable = false)
     private Currency currency;

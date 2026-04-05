@@ -16,7 +16,6 @@ public class Limit {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Зв'язок із рахунком
     @ManyToOne
     @JoinColumn(name = "account_id", nullable = false)
     private Account account;

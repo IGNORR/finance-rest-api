@@ -21,10 +21,8 @@ public class TransactionController {
         this.transactionService = transactionService;
     }
 
-    // ОНОВЛЕНИЙ МЕТОД: Використовуємо Pageable. За замовчуванням видаємо 10 записів.
     @GetMapping
     public Page<TransactionResponseDTO> getAll(@PageableDefault(size = 10) Pageable pageable) {
-        // Об'єкт Page має свій власний метод .map(), який зручно перетворює Entity в DTO
         return transactionService.getAllTransactions(pageable)
                 .map(this::mapToResponseDTO);
     }

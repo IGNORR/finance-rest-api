@@ -29,22 +29,20 @@ public class TransactionService {
 
     @Transactional
     public Transaction processTransfer(Long fromId, Long toId, Double amount) {
-        Account fromAccount = accountRepository.findById(fromId)
-                .orElseThrow(() -> new RuntimeException("Відправника не знайдено"));
-        Account toAccount = accountRepository.findById(toId)
-                .orElseThrow(() -> new RuntimeException("Отримувача не знайдено"));
+        Account fromAccount = accountRepository.findById(fromId).orElseThrow(() -> new RuntimeException("Відправника не знайдено"));
+        Account toAccount = accountRepository.findById(toId).orElseThrow(() -> new RuntimeException("Отримувача не знайдено"));
 
         if (fromId.equals(toId)) {
-            throw new RuntimeException("Не можна переказувати гроші самому собі");
+            throw new IllegalArgumentException("Не можна переказувати гроші самому собі");
         }
 
         if (fromAccount.getBalance() < amount) {
-            throw new RuntimeException("Недостатньо коштів! Баланс: " + fromAccount.getBalance());
+            throw new IllegalArgumentException("Недостатньо коштів! Баланс: " + fromAccount.getBalance());
         }
 
         limitRepository.findByAccountIdAndActiveTrue(fromId).ifPresent(limit -> {
             if (amount > limit.getDailyLimitAmount()) {
-                throw new RuntimeException("Перевищено ліміт! Максимум: " + limit.getDailyLimitAmount());
+                throw new IllegalArgumentException("Перевищено ліміт! Максимум: " + limit.getDailyLimitAmount());
             }
         });
 
@@ -73,7 +71,6 @@ public class TransactionService {
         return transactionRepository.save(transaction);
     }
 
-    // ОНОВЛЕНИЙ МЕТОД: Тепер приймає Pageable і повертає Page
     public Page<Transaction> getAllTransactions(Pageable pageable) {
         return transactionRepository.findAll(pageable);
     }

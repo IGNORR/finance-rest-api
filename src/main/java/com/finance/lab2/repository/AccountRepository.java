@@ -7,7 +7,6 @@ import java.util.List;
 
 @Repository
 public interface AccountRepository extends JpaRepository<Account, Long> {
-    // Автоматично зможемо знаходити всі рахунки конкретного користувача
     List<Account> findByUserId(Long userId);
     boolean existsByAccountNumber(String accountNumber);
 }

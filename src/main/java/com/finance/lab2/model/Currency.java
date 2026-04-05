@@ -7,9 +7,9 @@ import lombok.AllArgsConstructor;
 
 @Entity
 @Table(name = "currencies")
-@Data // Генерує геттери, сеттери, toString, equals та hashCode
-@NoArgsConstructor // Порожній конструктор для Hibernate
-@AllArgsConstructor // Конструктор з усіма полями
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Currency {
 
     @Id
@@ -17,9 +17,9 @@ public class Currency {
     private Long id;
 
     @Column(unique = true, nullable = false)
-    private String code; // Наприклад: USD, UAH
+    private String code;
 
-    private String name; // Наприклад: Долар США, Гривня
+    private String name;
 
-    private Double exchangeRate; // Курс відносно базової валюти
+    private Double exchangeRate;
 }

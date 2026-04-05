@@ -17,12 +17,10 @@ public class Transaction {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Звідки гроші
     @ManyToOne
     @JoinColumn(name = "from_account_id", nullable = false)
     private Account fromAccount;
 
-    // Куди гроші
     @ManyToOne
     @JoinColumn(name = "to_account_id", nullable = false)
     private Account toAccount;
@@ -31,6 +29,5 @@ public class Transaction {
     private Double amount;
 
     private Double receivedAmount;
-    // Додамо дату транзакції, це стандарт для фінансів
     private LocalDateTime timestamp = LocalDateTime.now();
 }

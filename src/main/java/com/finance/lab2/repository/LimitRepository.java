@@ -7,6 +7,5 @@ import java.util.Optional;
 
 @Repository
 public interface LimitRepository extends JpaRepository<Limit, Long> {
-    // Можна буде шукати ліміт для конкретного рахунку
     Optional<Limit> findByAccountIdAndActiveTrue(Long accountId);
 }

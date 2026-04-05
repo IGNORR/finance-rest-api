@@ -28,12 +28,10 @@ public class LimitService {
                 .orElseThrow(() -> new RuntimeException("Ліміт з ID " + id + " не знайдено"));
     }
 
-    // СТВОРЕННЯ
     public Limit createLimit(Long accountId, Double amount, boolean active) {
         Account account = accountRepository.findById(accountId)
                 .orElseThrow(() -> new RuntimeException("Рахунок не знайдено"));
 
-        // ЯКЩО новий ліміт активний — вимикаємо всі старі активні ліміти для цього рахунку
         if (active) {
             limitRepository.findByAccountIdAndActiveTrue(accountId).ifPresent(oldLimit -> {
                 oldLimit.setActive(false);
@@ -49,7 +47,6 @@ public class LimitService {
         return limitRepository.save(limit);
     }
 
-    // ОНОВЛЕННЯ (PUT)
     public Limit updateLimit(Long id, Double amount, boolean active) {
         Limit existing = getById(id);
 
@@ -59,7 +56,6 @@ public class LimitService {
         return limitRepository.save(existing);
     }
 
-    // ВИДАЛЕННЯ (DELETE)
     public void deleteLimit(Long id) {
         if (!limitRepository.existsById(id)) {
             throw new RuntimeException("Неможливо видалити: Ліміт з ID " + id + " не знайдено");

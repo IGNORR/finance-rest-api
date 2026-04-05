@@ -9,5 +9,5 @@ public class TransactionResponseDTO {
     private Long fromAccountId;
     private Long toAccountId;
     private Double amount;
-    private LocalDateTime timestamp; // Тепер ми повертаємо час операції
+    private LocalDateTime timestamp;
 }

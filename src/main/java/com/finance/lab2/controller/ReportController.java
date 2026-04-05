@@ -3,7 +3,10 @@ package com.finance.lab2.controller;
 import com.finance.lab2.dto.ReportResponseDTO;
 import com.finance.lab2.dto.UserReportDTO;
 import com.finance.lab2.service.ReportService;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDate;
 
 @RestController
 @RequestMapping("/api/reports")
@@ -20,9 +23,11 @@ public class ReportController {
         return reportService.generateUserGeneralReport(userId);
     }
 
-    // Ендпоінт для отримання звіту: GET http://localhost:8080/api/reports/account/1
     @GetMapping("/account/{accountId}")
-    public ReportResponseDTO getAccountReport(@PathVariable Long accountId) {
-        return reportService.generateAccountReport(accountId);
+    public ReportResponseDTO getAccountReport(
+            @PathVariable Long accountId,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate) {
+        return reportService.generateAccountReport(accountId, startDate, endDate);
     }
 }
